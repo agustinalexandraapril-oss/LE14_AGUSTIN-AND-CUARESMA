@@ -1,0 +1,45 @@
+#include <stdio.h>
+
+int main() {
+    FILE *fp;
+    int choice = 1;
+    char id[20], name[100], section[20];
+
+    fp = fopen("student_records.txt", "a");
+
+    if (fp == NULL) {
+        printf("Error opening file!\n");
+        return 1;
+    }
+
+    printf(" Append Student Records \n");
+
+    while (choice == 1) {
+        printf("\n Student's ID Number: ");
+        fgets(id, sizeof(id), stdin);
+
+        printf("Complete Name: ");
+        fgets(name, sizeof(name), stdin);
+
+        printf("Section: ");
+        fgets(section, sizeof(section), stdin);
+
+       
+        fprintf(fp, "ID Number: %s", id);
+        fprintf(fp, "Complete Name: %s", name);
+        fprintf(fp, "Section: %s\n", section);
+
+        printf("\nRecord added and saved successfully!\n");
+        
+
+        printf("Add another student? [Enter 1 for yes, 0 for no ]: ");
+        scanf("%d", &choice);
+        getchar(); 
+    }
+
+    fclose(fp);
+
+    printf("\nAll student records have been saved \n");
+
+    return 0;
+}
